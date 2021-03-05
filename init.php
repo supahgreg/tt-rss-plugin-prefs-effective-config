@@ -11,7 +11,7 @@ class Prefs_Effective_Config extends Plugin {
 
   function about() {
     return [
-      0.6, // version
+      0.7, // version
       'Shows your effective tt-rss config @ Preferences --> System', // description
       'wn', // author
       false, // is system
@@ -45,12 +45,12 @@ class Prefs_Effective_Config extends Plugin {
                 <style type='text/css'>
                   #config-items-list { text-align: left; border-spacing: 0; }
 
-                  #config-items-list .redacted { opacity: 0.5; }
                   #config-items-list .envvar_prefix { opacity: 0.4; }
 
                   #config-items-list th { border-bottom: 1px solid #000; }
                   #config-items-list tbody tr:hover { background: #eee; }
                   #config-items-list tbody td { padding: 5px; }
+                  #config-items-list tbody td.redacted { color: rgba(0, 0, 0, 0.4); }
                   #config-items-list tbody td.green { background-color: rgba(0, 255, 0, 0.1); }
                   #config-items-list tbody td.red { background-color: rgba(255, 0, 0, 0.1); }
                   #config-items-list tbody td.gray { background-color: rgba(128, 128, 128, 0.1); }
@@ -72,12 +72,15 @@ class Prefs_Effective_Config extends Plugin {
                     reply.params.map(param => `
                       <tr>
                         <td><span class="envvar_prefix">${reply.envvar_prefix}</span>${param.name}</td>
-                        ${param.should_redact ? `<td class='redacted gray'>redacted</td>` :
-                            `<td class='${[param.env_val, param.default_val].includes(param.effective_val) ? 'green' : 'red'}'>${param.effective_val}</td>`}
-                        ${param.should_redact ? `<td class='redacted gray'>${param.env_val}</td>` :
-                            `<td class='${param.effective_val == param.env_val ? 'green' : 'red'}'>${param.env_val}</td>`}
-                        <td class='${param.should_redact ? 'gray' :
-                            param.effective_val == param.default_val ? 'green' : 'red'}'>${param.default_val}</td>
+                        ${param.should_redact ? `
+                          <td class='redacted gray'>redacted</td>
+                          <td class='redacted gray'>${param.env_val}</td>
+                          <td class='redacted gray'>${param.default_val}</td>
+                        ` : `
+                          <td class='${[param.env_val, param.default_val].includes(param.effective_val) ? 'green' : 'red'}'>${param.effective_val}</td>
+                          <td class='${param.effective_val == param.env_val ? 'green' : 'red'}'>${param.env_val}</td>
+                          <td class='${param.effective_val == param.default_val ? 'green' : 'red'}'>${param.default_val}</td>
+                        `}
                         <td>${param.type_hint}</td>
                       </tr>
                     `).join('')
