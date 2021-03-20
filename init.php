@@ -11,11 +11,11 @@ class Prefs_Effective_Config extends Plugin {
 
   function about() {
     return [
-      0.8, // version
+      null, // version
       'Shows your effective tt-rss config @ Preferences --> System', // description
       'wn', // author
       false, // is system
-      'https://github.com/supahgreg/ttrss-prefs-effective-config/', // more info URL
+      'https://git.tt-rss.org/fox/ttrss-prefs-effective-config', // more info URL
     ];
   }
 
@@ -143,11 +143,11 @@ class Prefs_Effective_Config extends Plugin {
     ]);
   }
 
-  private function is_admin() {
+  private static function is_admin() {
     return ($_SESSION['access_level'] ?? 0) >= 10;
   }
 
-  private function maybe_bool_to_str($val) {
+  private static function maybe_bool_to_str($val) {
     return $val === true ? 'true' : ($val === false ? 'false' : $val);
   }
 }
