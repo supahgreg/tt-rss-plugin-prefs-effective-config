@@ -11,7 +11,7 @@ class Prefs_Effective_Config extends Plugin {
 
   function about() {
     return [
-      0.7, // version
+      0.8, // version
       'Shows your effective tt-rss config @ Preferences --> System', // description
       'wn', // author
       false, // is system
@@ -56,6 +56,13 @@ class Prefs_Effective_Config extends Plugin {
                   #config-items-list tbody td.gray { background-color: rgba(128, 128, 128, 0.1); }
                   #config-items-list td:not(:last-child) { border-right: 1px solid #ccc; }
                 </style>
+
+                <p>
+                  ${__('Configuration item descriptions may be found in %s.')
+                    .replace('%s',
+                             '<a target="_blank" rel="noreferrer noopener" href="https://git.tt-rss.org/fox/tt-rss/src/branch/master/classes/config.php">classes/config.php</a>')
+                   }
+                </p>
 
                 <table id='config-items-list'>
                   <thead>
