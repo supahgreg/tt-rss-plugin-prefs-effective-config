@@ -7,6 +7,7 @@ class Prefs_Effective_Config extends Plugin {
     Config::T_INT => 'integer',
   ];
 
+  /** @return array<null|float|string|bool> */
   function about() {
     return [
       null, // version
@@ -17,10 +18,16 @@ class Prefs_Effective_Config extends Plugin {
     ];
   }
 
+  /** @return int */
   function api_version() {
     return 2;
   }
 
+  /**
+   * @param PluginHost $host
+   *
+   * @return void
+   * */
   function init($host) {
     $host->add_hook($host::HOOK_PREFS_TAB, $this);
   }
@@ -144,7 +151,7 @@ class Prefs_Effective_Config extends Plugin {
   }
 
   private static function is_admin(): bool {
-    return ($_SESSION['access_level'] ?? 0) >= 10;
+    return ($_SESSION['access_level'] ?? UserHelper::ACCESS_LEVEL_DISABLED) >= UserHelper::ACCESS_LEVEL_ADMIN;
   }
 
   /**
