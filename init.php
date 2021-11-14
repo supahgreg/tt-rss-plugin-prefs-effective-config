@@ -1,7 +1,5 @@
 <?php
 class Prefs_Effective_Config extends Plugin {
-
-  private $host;
   private const CONFIG_KEYS_TO_MASK = ['DB_PASS'];
   private const PARAM_TYPE_TO_NAME = [
     Config::T_BOOL => 'boolean',
@@ -24,10 +22,13 @@ class Prefs_Effective_Config extends Plugin {
   }
 
   function init($host) {
-    $this->host = $host;
     $host->add_hook($host::HOOK_PREFS_TAB, $this);
   }
 
+  /**
+   * @param string $tab
+   * @return void
+   */
   function hook_prefs_tab($tab) {
     if ($tab != 'prefSystem' || !self::is_admin()) {
       return;
@@ -103,7 +104,7 @@ class Prefs_Effective_Config extends Plugin {
 <?php
   }
 
-  function get_effective_config() {
+  function get_effective_config(): void {
     if (!self::is_admin()) {
       print Errors::to_json(Errors::E_UNAUTHORIZED);
       return;
@@ -112,7 +113,6 @@ class Prefs_Effective_Config extends Plugin {
     $cfg_instance = new Config();
     $cfg_rc = new ReflectionClass($cfg_instance);
 
-    $cfg_constants = $cfg_rc->getConstants();
     $envvar_prefix = $cfg_rc->getConstant('_ENVVAR_PREFIX');
     $defaults = $cfg_rc->getConstant('_DEFAULTS');
 
@@ -131,7 +131,7 @@ class Prefs_Effective_Config extends Plugin {
         'name' => $p,
         'should_redact' => $should_redact,
         'effective_val' => $should_redact ? 'redacted' : strval(self::maybe_bool_to_str($pval)),
-        'env_val' => $env_val ? $should_redact ? 'redacted' : $env_val : '',
+        'env_val' => $env_val ? ($should_redact ? 'redacted' : $env_val) : '',
         'default_val' => strval($defval),
         'type_hint' => self::PARAM_TYPE_TO_NAME[$ptype],
       ];
@@ -143,10 +143,15 @@ class Prefs_Effective_Config extends Plugin {
     ]);
   }
 
-  private static function is_admin() {
+  private static function is_admin(): bool {
     return ($_SESSION['access_level'] ?? 0) >= 10;
   }
 
+  /**
+   * @param bool|int|string $val
+   *
+   * @return int|string
+   */
   private static function maybe_bool_to_str($val) {
     return $val === true ? 'true' : ($val === false ? 'false' : $val);
   }
