@@ -77,7 +77,7 @@ class Prefs_Effective_Config extends Plugin
                 <p>
                   ${__('Configuration item descriptions may be found in %s.')
                     .replace('%s',
-                             '<a target="_blank" rel="noreferrer noopener" href="https://git.tt-rss.org/fox/tt-rss.git/tree/classes/config.php">classes/config.php</a>')
+                             '<a target="_blank" rel="noreferrer noopener" href="https://dev.tt-rss.org/tt-rss/tt-rss/src/branch/master/classes/config.php">classes/config.php</a>')
                    }
                 </p>
 
