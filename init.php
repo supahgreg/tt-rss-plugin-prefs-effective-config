@@ -54,7 +54,7 @@ class Prefs_Effective_Config extends Plugin
 
 				window.setTimeout(() => {
 					xhr.json('backend.php', {
-						op: 'pluginhandler',
+						op: 'PluginHandler',
 						plugin: 'prefs_effective_config',
 						method: 'get_effective_config'
 					}, (reply) => {
