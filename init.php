@@ -16,7 +16,7 @@ class Prefs_Effective_Config extends Plugin
 			'Shows your effective tt-rss config @ Preferences --> System', // description
 			'wn', // author
 			false, // is system
-			'https://dev.tt-rss.org/fox/ttrss-prefs-effective-config', // more info URL
+			'https://gitlab.tt-rss.org/tt-rss/plugins/ttrss-prefs-effective-config', // more info URL
 		];
 	}
 
@@ -77,7 +77,7 @@ class Prefs_Effective_Config extends Plugin
                 <p>
                   ${__('Configuration item descriptions may be found in %s.')
                     .replace('%s',
-                             '<a target="_blank" rel="noreferrer noopener" href="https://dev.tt-rss.org/tt-rss/tt-rss/src/branch/master/classes/config.php">classes/config.php</a>')
+                             '<a target="_blank" rel="noreferrer noopener" href="https://gitlab.tt-rss.org/tt-rss/tt-rss/-/blob/master/classes/Config.php">classes/config.php</a>')
                    }
                 </p>
 
