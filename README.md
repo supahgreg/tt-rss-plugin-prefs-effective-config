@@ -14,6 +14,6 @@ a bit easier to see what the live configuration is and how each value was determ
 ### Git
 1. Clone the repo to **prefs_effective_config** in your tt-rss **plugins.local** directory:
 
-   `git clone https://dev.tt-rss.org/tt-rss/ttrss-prefs-effective-config.git prefs_effective_config`
+   `git clone https://github.com/tt-rss/tt-rss-plugin-prefs-effective-config.git prefs_effective_config`
 
 2. Enable the plugin @ Preferences → Plugins
